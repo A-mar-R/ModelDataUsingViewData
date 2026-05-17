@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+     var emp = ViewData["myEmployee"] as Employee;
+     var emp1= ViewData["myEmployee1"] as List<Employee>;
+    // var emp = ViewBag.myEmployee;
+    //var emp = TempData["myEmployee"] as Employee;
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+@{
+if(emp!=null)
+{
+<h2>Employee Details</h2>
+<h2>@emp.EmpId </h2>
+<h2>@emp.EmpName </h2>
+<h2>@emp.Designation </h2>
+<h2>@emp.Salary </h2>
+}
+}
+
+@{
+if(emp1!=null)
+{
+<h2>Employee List</h2>
+    @foreach(var employee in emp1)
+    {
+        <p>@employee.EmpId - @employee.EmpName - @employee.Designation - @employee.Salary</p>
+    }
+}
+}
